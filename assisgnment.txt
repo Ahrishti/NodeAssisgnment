@@ -1,0 +1,80 @@
+
+
+ 1. SQL vs NoSQL (Key Differences with Examples)
+
+SQL and NoSQL databases differ mainly in structure and scalability.
+
+* SQL databases are relational, meaning they store data in tables with rows and columns. They follow a fixed schema.
+* NoSQL databases are non-relational and can store data in flexible formats like JSON, documents, key-value pairs, etc.
+
+Key Differences:
+
+* SQL: Structured data, fixed schema, vertical scaling
+* NoSQL: Unstructured data, flexible schema, horizontal scaling
+
+Examples:
+
+* SQL: MySQL, PostgreSQL
+* NoSQL: MongoDB, Cassandra
+
+Example Queries:
+
+SQL:
+SELECT * FROM students WHERE GPA > 3.5;
+
+MongoDB:
+db.students.find({ GPA: { $gt: 3.5 } });
+
+
+ 2. CAP Theorem
+
+CAP theorem states that a distributed system can only guarantee two out of three properties:
+
+* Consistency (C): All nodes have the same data
+* Availability (A): Every request gets a response
+* Partition Tolerance (P): System continues to work despite network failures
+
+Why not all three?
+When a network partition occurs, the system must choose between:
+
+* Consistency (correct data)
+* Availability (responding to requests)
+
+Example:
+
+* Banking systems prefer Consistency
+* Social media apps prefer Availability
+
+
+3. When MongoDB is Preferred
+
+MongoDB is preferred in the following scenarios:
+
+1. Unstructured Data:
+   Useful for applications like social media where data format keeps changing.
+
+2. Rapid Development:
+   No need to define schema beforehand, making development faster.
+
+3. High Scalability:
+   Suitable for large-scale applications like e-commerce and real-time apps.
+
+
+4. Why MongoDB Uses BSON
+
+MongoDB uses BSON (Binary JSON) instead of JSON because:
+
+* It is faster to process (binary format)
+* Supports more data types like Date and ObjectId
+* More efficient for storage and indexing
+* Easier for machines to parse
+
+
+5. MongoDB Query
+
+To find all students with GPA above 3.5 and enrolled in "CS101":
+
+db.students.find({
+GPA: { $gt: 3.5 },
+course: "CS101"
+});

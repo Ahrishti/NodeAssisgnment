@@ -1,0 +1,87 @@
+
+
+1. Advantages of Using Mongoose over Native MongoDB Driver
+
+Mongoose is an Object Data Modeling (ODM) library for MongoDB and provides several advantages:
+
+* Schema-based structure for better data consistency
+* Built-in validation (required fields, data types, etc.)
+* Middleware support (pre and post hooks)
+* Cleaner and easier query syntax
+* Supports population (similar to joins)
+* Helps in organizing large codebases
+
+
+2. Difference between findOneAndUpdate() and updateOne()
+
+* findOneAndUpdate():
+
+  * Finds and updates a document
+  * Returns the document (updated or original)
+
+* updateOne():
+
+  * Updates one document
+  * Returns only status (not the document)
+
+Example:
+
+findOneAndUpdate():
+await User.findOneAndUpdate({ name: "Amit" }, { age: 25 }, { new: true });
+
+updateOne():
+await User.updateOne({ name: "Amit" }, { age: 25 });
+
+
+ 3. Purpose of Middleware in Mongoose
+
+Middleware (hooks) run before or after certain operations.
+
+Purpose:
+
+* Validation
+* Logging
+* Password hashing
+* Error handling
+
+Example:
+userSchema.pre("save", function(next) {
+console.log("Before saving user");
+next();
+});
+
+ 4. Pagination in Mongoose
+
+Pagination helps in loading data in parts.
+
+Methods:
+
+* limit()
+* skip()
+
+Example:
+const page = 2;
+const limit = 5;
+
+const users = await User.find()
+.skip((page - 1) * limit)
+.limit(limit);
+
+ 5. Embedding vs Referencing in MongoDB
+
+Embedding:
+
+* Stores related data in one document
+* Faster read
+* Used for small data
+
+Referencing:
+
+* Stores data in different collections
+* Avoids duplication
+* Used for large/shared data
+
+Conclusion:
+
+* Embedding → small & related data
+* Referencing → large & reusable data
